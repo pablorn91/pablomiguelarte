@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Studio Dashboard — @pablomiguelarte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .dash-main {
+      padding: 20px 0 72px;
+    }
+    .login-box {
+      max-width: 420px;
+      margin: 72px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 36px;
+    }
+    .login-box h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+    }
+    .login-box p {
+      margin: 0 0 22px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .field-input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+    .dash-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .dash-top h1 {
+      margin: 0;
+      font-size: clamp(1.9rem, 3vw, 2.5rem);
+    }
+    .storage-pill {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .storage-bar {
+      width: 120px;
+      height: 5px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .storage-fill {
+      height: 100%;
+      background: var(--text);
+      width: 0%;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 20px 22px;
+    }
+    .kpi-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .kpi-value {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2.3rem;
+      line-height: 1.1;
+      margin: 8px 0 4px;
+    }
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+    .chart-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .chart-svg {
+      width: 100%;
+      min-width: 520px;
+      height: 180px;
+      display: block;
+    }
+    .split-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .rank-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .rank-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+    .rank-list li:last-child {
+      border-bottom: none;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table.dash-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    table.dash-table th {
+      text-align: left;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 500;
+    }
+    table.dash-table td {
+      padding: 12px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .price-input {
+      width: 82px;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 0.84rem;
+    }
+    .status-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+    }
+    .status-pill.available {
+      background: #e8f1eb;
+      color: #1e5638;
+    }
+    .status-pill.sold {
+      background: var(--sold-red);
+      color: #ffffff;
+    }
+    .status-pill.new {
+      background: #f3eadb;
+      color: #6b4c1e;
+    }
+    .status-pill.replied {
+      background: #eceae4;
+      color: var(--text-muted);
+    }
+    .btn-xs {
+      padding: 6px 11px;
+      font-size: 0.7rem;
+    }
+    .error-msg {
+      color: var(--sold-red);
+      font-size: 0.84rem;
+      margin-top: 8px;
+    }
+    .hidden {
+      display: none !important;
+    }
+    @media (max-width: 960px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .split-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 560px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Pablo Miguel · Studio</a>
+      <nav class="main-nav">
+        <a class="nav-link" href="index.html">Catálogo Público</a>
+        <a class="nav-link" href="pricing-calculator.html">Calculadora Resch</a>
+        <button id="logout-btn" class="nav-link hidden" type="button" style="background:none;border:none;cursor:pointer;padding:0;">Salir</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container dash-main">
+    <!-- Login View -->
+    <section id="login-view" class="login-box">
+      <h1>Studio Dashboard</h1>
+      <p>Introduce tu contraseña de administrador (<code>ADMIN_PASSWORD</code>) para ver las visitas, consultas y estado de tus obras en MongoDB Atlas.</p>
+      <form id="login-form">
+        <input id="admin-pass" class="field-input" type="password" placeholder="Contraseña de administrador" required>
+        <button class="btn btn-primary" type="submit" style="width:100%;">Entrar</button>
+        <div id="login-error" class="error-msg"></div>
+      </form>
+    </section>
+
+    <!-- Dashboard View -->
+    <section id="dash-view" class="hidden">
+      <div class="dash-top">
+        <div>
+          <h1>Visitas y Estudio</h1>
+          <div id="storage-info" class="storage-pill">
+            <span>MongoDB Atlas (Plan Gratis): calculando...</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button id="refresh-btn" class="btn btn-outline btn-xs" type="button">Actualizar</button>
+        </div>
+      </div>
+
+      <!-- 4 Essential KPIs -->
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <div class="kpi-label">Visitas (30 días)</div>
+          <div id="kpi-views30" class="kpi-value">0</div>
+          <div id="kpi-views-sub" class="kpi-sub">Hoy: 0 · Histórico: 0</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Visitantes únicos (30 días)</div>
+          <div id="kpi-unique30" class="kpi-value">0</div>
+          <div id="kpi-unique-sub" class="kpi-sub">Últimos 7 días: 0 visitas</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Obras abiertas (30 días)</div>
+          <div id="kpi-artviews" class="kpi-value">0</div>
+          <div id="kpi-clicks-sub" class="kpi-sub">Clics de consulta: 0</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Consultas recibidas</div>
+          <div id="kpi-inquiries" class="kpi-value">0</div>
+          <div id="kpi-inquiries-sub" class="kpi-sub">Sin responder: 0</div>
+        </article>
+      </div>
+
+      <!-- Daily Visits Chart -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Visitas diarias (últimos 30 días)</h2>
+          <span class="kpi-sub">Pasa el ratón por cada barra para ver fecha, visitas y visitantes únicos</span>
+        </div>
+        <div id="chart-container" class="chart-wrap"></div>
+      </section>
+
+      <!-- Countries, Referrers, Top Artworks -->
+      <div class="split-3">
+        <section class="panel" style="margin-bottom:0;">
+          <div class="panel-head">
+            <h2 class="panel-title">Países (30d)</h2>
+          </div>
+          <ul id="countries-list" class="rank-list"></ul>
+        </section>
+
+        <section class="panel" style="margin-bottom:0;">
+          <div class="panel-head">
+            <h2 class="panel-title">Origen del tráfico (30d)</h2>
+          </div>
+          <ul id="referrers-list" class="rank-list"></ul>
+        </section>
+
+        <section class="panel" style="margin-bottom:0;">
+          <div class="panel-head">
+            <h2 class="panel-title">Obras más vistas (30d)</h2>
+          </div>
+          <ul id="top-artworks-list" class="rank-list"></ul>
+        </section>
+      </div>
+
+      <!-- Collector Inquiries -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Consultas de coleccionistas</h2>
+        </div>
+        <div id="inquiries-wrap" class="table-wrap"></div>
+      </section>
+
+      <!-- Quick Catalog Management -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Control rápido de obras en MongoDB</h2>
+          <button id="seed-btn" class="btn btn-primary btn-xs hidden" type="button">Importar obras de catalog-data.js a MongoDB</button>
+        </div>
+        <div id="artworks-wrap" class="table-wrap"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="catalog-data.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

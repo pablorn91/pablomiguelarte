@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pablo Miguel — Contemporary Oil &amp; Watercolor Paintings</title>
+  <meta name="description" content="Selected original oil paintings and fine art watercolors by Madrid-based figurative artist Pablo Miguel. Transparent USD pricing and insured shipping to New York &amp; worldwide.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">Pablo Miguel</a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="#artworks">Artworks</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#collecting">Collecting</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Asymmetric Editorial Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">A study of<br>the human spirit.</h1>
+          <p id="hero-subtitle" class="hero-lead">
+            Painting as a journey between the visible and the eternal.
+          </p>
+          <a class="hero-cta" href="#artworks">
+            <span>Explore the Collection</span>
+            <span class="hero-cta-line" aria-hidden="true"></span>
+          </a>
+        </div>
+
+        <div>
+          <div id="hero-visual" class="hero-visual" role="button" tabindex="0" aria-label="View featured artwork"></div>
+          <p id="hero-caption" class="hero-caption"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Works Catalog -->
+    <section id="artworks" class="works-section">
+      <div class="container">
+        <div class="section-bar">
+          <h2 class="section-title">Selected Works</h2>
+          <div class="controls-inline">
+            <div class="filter-group" role="tablist" aria-label="Filter artworks">
+              <button type="button" class="filter-btn active" data-filter="all">All</button>
+              <button type="button" class="filter-btn" data-filter="available">Available</button>
+              <button type="button" class="filter-btn" data-filter="oil">Oil</button>
+              <button type="button" class="filter-btn" data-filter="watercolor">Watercolor</button>
+            </div>
+            <label class="unit-toggle">
+              Currency
+              <select id="currency-select" aria-label="Select display currency">
+                <option value="USD" selected>USD</option>
+                <option value="EUR">EUR</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div id="catalog-grid" class="catalog-grid"></div>
+      </div>
+    </section>
+
+    <!-- About & Collecting Standards -->
+    <section id="about" class="editorial-section">
+      <div class="container editorial-grid">
+        <h2 class="editorial-heading">Studio Practice</h2>
+        <div class="editorial-cols">
+          <div class="editorial-item">
+            <h3>Figurative Light &amp; Stillness</h3>
+            <p>
+              Working from his studio in Madrid, Pablo Miguel paints figurative oils on canvas
+              and expressive watercolors on archival cotton paper. His work explores quiet
+              spiritual presence—where radiant light meets deep shadow.
+            </p>
+          </div>
+          <div class="editorial-item">
+            <h3>Authenticity &amp; Provenance</h3>
+            <p>
+              Every original painting is hand-signed by the artist and accompanied by an
+              official signed Certificate of Authenticity (COA). Transparent USD pricing is
+              maintained consistently across studio releases.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="collecting" class="editorial-section">
+      <div class="container editorial-grid">
+        <h2 class="editorial-heading">Acquiring &amp; Shipping</h2>
+        <div class="editorial-cols">
+          <div class="editorial-item">
+            <h3>US, New York &amp; Global Delivery</h3>
+            <p>
+              Watercolors ship flat inside moisture-sealed sleeves between rigid museum
+              boards. Stretched oil paintings ship in reinforced double-walled crates with
+              full transit insurance via tracked DHL Express or FedEx.
+            </p>
+          </div>
+          <div id="contact" class="editorial-item">
+            <h3>Private Inquiries &amp; Advisors</h3>
+            <p>
+              Collectors, interior designers, and art advisors may request high-resolution
+              detail views, in-room scale mockups, or discuss private commissions directly.
+            </p>
+            <a class="editorial-link" href="mailto:pablomiguelarte@yahoo.com">pablomiguelarte@yahoo.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Pablo Miguel · Madrid · Shipping Worldwide</span>
+      <div class="footer-links">
+        <a href="mailto:pablomiguelarte@yahoo.com">pablomiguelarte@yahoo.com</a>
+        <a href="https://www.instagram.com/pablomiguelarte/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Viewing Room Modal -->
+  <div id="art-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Close modal">×</button>
+      <div id="modal-media" class="modal-media"></div>
+      <div class="modal-content">
+        <h2 id="modal-title" style="margin:0; font-size: 1.9rem;"></h2>
+        <p id="modal-story" class="modal-story"></p>
+        <ul id="modal-specs" class="spec-list"></ul>
+        <div id="modal-actions" class="inquiry-actions"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="catalog-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

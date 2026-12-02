@@ -1,0 +1,9 @@
+{
+  "name": "pablomiguelarte-catalog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimalist contemporary art gallery catalog and MongoDB Atlas analytics dashboard for Pablo Miguel.",
+  "dependencies": {
+    "mongodb": "^6.10.0"
+  }
+}
