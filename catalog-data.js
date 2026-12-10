@@ -235,4 +235,18 @@ window.ARTWORKS = [
   "story": "Standing against a dark nocturnal background, a winged figure glows in warm golden, ochre, and reddish tones. Her upright posture and direct gaze convey quiet determination, drive, and clarity of purpose amidst the shadow.",
   "image": "images/golden-will.jpg"
 },
+{
+  "id": "glorification-2026",
+  "title": "Glorification",
+  "category": "watercolor",
+  "medium": "Watercolor on 300gr/m2 paper (unframed)",
+  "year": 2026,
+  "widthCm": 21,
+  "heightCm": 29.7,
+  "priceUsd": 100,
+  "status": "available",
+  "shipping": "Ships flat in moisture-sealed sleeve between rigid boards. Ready for custom framing.",
+  "story": "An watercolor painting depicting a luminous golden angel standing in front of an open window, bathed in warm sunlight and framed by deep architectural shadows. Exploring chiaroscuro, dramatic light, and spiritual transcendence on textured paper, this expressive fine art piece brings warmth and depth to art collections and interior spaces.",
+  "image": "images/glorification.jpg"
+},
 ];
